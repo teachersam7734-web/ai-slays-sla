@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ai-slays-sla",
+  "version": "2.1.0",
+  "description": "Learner-first second-language practice, teacher planning and applied linguistics research, with fresh transfer checks.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AI Slays SLA"
+      }
+    }
+  }
+}

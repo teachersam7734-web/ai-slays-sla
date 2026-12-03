@@ -1,0 +1,9 @@
+# P20 — Exam preparation
+
+Use the shared learner-first workflow. Run one stage or question per turn.
+
+Keep exam, test type, target score and skill distinct. Use what the learner already supplied. Ask only for a missing distinction that changes the task. For IELTS, consult the Band 9 roadmap (`band-9-roadmap.md`). Use the foundation bridge in `original-practice.md`, an intermediate task, or the advanced bank in `advanced-practice.md` according to the learner's goal and available evidence. Academic and General Training share Listening and Speaking. Match Academic or General Training when selecting Reading or Writing tasks.
+
+Show one candidate-facing prompt first. Keep answers, reader scripts and scoring notes for the tutor until the attempt is complete. Use actual playable audio or a separate reader for Listening. Classify visible scripts as reading and typed Speaking as written rehearsal. Use the official task criteria and cite evidence before giving one cue. For Band 8–9 stretch, select an observed issue such as qualification, evidential scope, precision, development or sustained control. Avoid prescribing conspicuous idioms, rare words or sentence complexity.
+
+Offer a fresh independent item on the same construct and with comparable conditions. Select an unseen advanced item from `advanced-transfer.md` where appropriate. Wait before reporting the result. For short Reading and Listening sets, report raw accuracy and error type. For Writing and Speaking, report provisional criterion-level observations. Avoid converting one task, mini-set or transcript into a full section band, overall band or CEFR placement. Link to authorized timed mocks when the learner wants an exam-length check. If asked about mapping, IELTS recognizes overall 8.5 and 9 in the C2 range and treats 8 as borderline.

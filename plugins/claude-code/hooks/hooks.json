@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"For AI Slays SLA practice, use a learner-confirmed card if available. Without a card, begin clear tasks directly. Keep storage and export opt-in.\""
+          }
+        ]
+      }
+    ]
+  }
+}

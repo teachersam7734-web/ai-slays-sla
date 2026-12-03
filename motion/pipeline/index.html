@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Slays SLA — the learning pipeline</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: Barlow; font-style: normal; font-weight: 400; src: url("fonts/barlow-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: Barlow; font-style: normal; font-weight: 700; src: url("fonts/barlow-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: Barlow; font-style: normal; font-weight: 800; src: url("fonts/barlow-latin-800-normal.woff2") format("woff2"); }
+
+    :root {
+      --ink: #071219;
+      --panel: #0e232c;
+      --white: #f7f1e5;
+      --muted: #abc2c4;
+      --amber: #f9b568;
+      --teal: #80d9d4;
+      --line: #28444b;
+      --sans: "Barlow", "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--ink); }
+    .composition {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 18% 0%, #312519 0%, transparent 42%),
+        radial-gradient(ellipse at 95% 40%, #10303b 0%, transparent 53%),
+        var(--ink);
+      overflow: hidden;
+      font-family: var(--sans);
+    }
+    .grid {
+      position: absolute;
+      inset: 0;
+      opacity: .20;
+      pointer-events: none;
+      background-image: linear-gradient(#31545c 1px, transparent 1px),
+                        linear-gradient(90deg, #31545c 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .scene-content {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 46px 62px 34px;
+    }
+    .kicker, .panel-kicker, .footer { font-family: var(--mono); }
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffcb86;
+      font-size: 17px;
+      letter-spacing: .16em;
+      font-weight: 600;
+    }
+    .kicker::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: var(--amber);
+      border-radius: 50%;
+      box-shadow: 0 0 15px #f9b56875;
+    }
+    h1 { margin: 10px 0 7px; font-size: 64px; line-height: .96; letter-spacing: -.045em; font-weight: 800; }
+    .subheading { margin: 0; color: var(--muted); font-size: 25px; line-height: 1.3; }
+    .rail { position: relative; margin-top: 37px; }
+    .stages {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .beam-track, .beam-progress {
+      position: absolute;
+      left: 8.3333%;
+      right: 8.3333%;
+      top: 14px;
+      height: 2px;
+      border-radius: 2px;
+    }
+    .beam-track { background: #355b61; }
+    .beam-progress {
+      background: linear-gradient(90deg, #80d9d470, #f9b568);
+      box-shadow: 0 0 12px #f9b56887;
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+    .pulse {
+      position: absolute;
+      left: 8.3333%;
+      top: 8px;
+      width: 14px;
+      height: 14px;
+      margin-left: -7px;
+      z-index: 4;
+      background: #fff3d4;
+      border-radius: 50%;
+      box-shadow: 0 0 12px 4px #f9b568dd, 0 0 32px 12px #f5a9425e;
+      opacity: 0;
+    }
+    .stage {
+      position: relative;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+    }
+    .aperture {
+      align-self: center;
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid #6aa9ab;
+      background: #0b1c22;
+    }
+    .glass { width: 14px; height: 14px; border-radius: 50%; background: #3a706e; }
+    .card, .panel {
+      position: relative;
+      isolation: isolate;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #0b1b22;
+    }
+    .card {
+      height: 102px;
+      padding: 13px 10px 10px;
+      text-align: center;
+    }
+    .card-matte, .panel-matte {
+      position: absolute;
+      z-index: 0;
+      inset: -1px;
+      opacity: 0;
+      pointer-events: none;
+      border: 1px solid #dba36d;
+      border-radius: inherit;
+      background: linear-gradient(160deg, #382d20, #101f25 85%);
+    }
+    .stage strong { display: block; font-size: 29px; line-height: 1.08; letter-spacing: -.035em; }
+    .stage span.label { display: block; margin-top: 8px; color: #c1d5d3; font-size: 18px; line-height: 1.14; }
+    .branch-shell { position: relative; margin-top: 52px; }
+    .branch-link, .branch-stem {
+      position: absolute;
+      background: #487075;
+      box-shadow: 0 0 8px #80d9d42e;
+    }
+    .branch-link { top: -25px; height: 1px; left: 16.6667%; right: 16.6667%; transform-origin: center; }
+    .branch-stem { top: -25px; width: 1px; height: 25px; }
+    .branch-from { top: -52px; height: 27px; left: 50%; }
+    .stem-left { left: 16.6667%; }
+    .stem-mid { left: 50%; }
+    .stem-right { left: 83.3333%; }
+    .branch-wires { opacity: 0; }
+    .branch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .panel { height: 115px; padding: 14px 18px; }
+    .panel-kicker { color: #8eddd5; font-size: 16px; line-height: 1.1; font-weight: 600; }
+    .panel-title { display: block; margin-top: 5px; font-size: 25px; font-weight: 700; line-height: 1.02; letter-spacing: -.02em; }
+    .panel-detail { display: block; margin-top: 7px; color: #bbcece; font-size: 18px; line-height: 1.1; }
+    .stage strong, .stage span.label, .panel-kicker, .panel-title, .panel-detail {
+      position: relative;
+      z-index: 1;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: #b7cfcd;
+      font-size: 16px;
+      letter-spacing: -.025em;
+    }
+    .footer strong { color: var(--white); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="composition" id="sla-pipeline" data-composition-id="sla-pipeline" data-start="0"
+        data-duration="9.5" data-width="1280" data-height="720" data-track-index="0">
+    <div class="grid" aria-hidden="true" data-layout-ignore></div>
+    <div class="scene-content">
+      <header>
+        <div class="kicker">AI SLAYS SLA</div>
+        <h1>The learning pipeline</h1>
+        <p class="subheading">From a learner’s goal to independent evidence.</p>
+      </header>
+
+      <div class="rail">
+        <div class="beam-track" aria-hidden="true"></div>
+        <div class="beam-progress" aria-hidden="true"></div>
+        <div class="pulse" aria-hidden="true" data-layout-ignore></div>
+        <ol class="stages">
+          <li class="stage"><div class="aperture"><span class="glass"></span></div><div class="card"><span class="card-matte"></span><strong>Intake</strong><span class="label">Set a goal</span></div></li>
+          <li class="stage"><div class="aperture"><span class="glass"></span></div><div class="card"><span class="card-matte"></span><strong>Profile</strong><span class="label">Confirm context</span></div></li>
+          <li class="stage"><div class="aperture"><span class="glass"></span></div><div class="card"><span class="card-matte"></span><strong>Route</strong><span class="label">Choose a skill</span></div></li>
+          <li class="stage"><div class="aperture"><span class="glass"></span></div><div class="card"><span class="card-matte"></span><strong>Run</strong><span class="label">Try it, get a cue</span></div></li>
+          <li class="stage"><div class="aperture"><span class="glass"></span></div><div class="card"><span class="card-matte"></span><strong>Prove</strong><span class="label">Try a new task unaided</span></div></li>
+          <li class="stage"><div class="aperture"><span class="glass"></span></div><div class="card"><span class="card-matte"></span><strong>Log</strong><span class="label">Review the evidence</span></div></li>
+        </ol>
+      </div>
+
+      <section class="branch-shell" aria-label="Example routing for speaking practice">
+        <div class="branch-wires" aria-hidden="true" data-layout-ignore>
+          <div class="branch-stem branch-from"></div><div class="branch-link"></div>
+          <div class="branch-stem stem-left"></div><div class="branch-stem stem-mid"></div><div class="branch-stem stem-right"></div>
+        </div>
+        <div class="branch-grid">
+          <div class="panel"><div class="panel-matte"></div><span class="panel-kicker">CHIEF</span><strong class="panel-title">Chooses the route</strong><span class="panel-detail">Example goal: rehearse a meeting</span></div>
+          <div class="panel"><div class="panel-matte"></div><span class="panel-kicker">SELECTED SKILL</span><strong class="panel-title">Speaking &amp; listening</strong><span class="panel-detail">P03 guides the practice turn</span></div>
+          <div class="panel"><div class="panel-matte"></div><span class="panel-kicker">OPTIONAL SPECIALIST</span><strong class="panel-title">Role-play partner</strong><span class="panel-detail">Plays the other speaker</span></div>
+        </div>
+      </section>
+
+      <div class="footer"><strong>12 skills · 23 prompts · 6 specialists</strong><span>Independent work stays separate from assisted practice.</span></div>
+    </div>
+  </main>
+  <script>
+    const composition = document.querySelector(".composition");
+    const stages = [...composition.querySelectorAll(".stage")];
+    const panels = [...composition.querySelectorAll(".panel")];
+    const pulse = composition.querySelector(".pulse");
+    const progress = composition.querySelector(".beam-progress");
+    const wire = composition.querySelector(".branch-wires");
+    const tl = gsap.timeline({ paused: true });
+
+    tl.from(".kicker", { y: -7, opacity: .78, duration: .32, ease: "sine.out" }, .1);
+    tl.from("h1", { y: 9, opacity: .78, duration: .52, ease: "power3.out" }, .16);
+    tl.from(".subheading", { opacity: .78, duration: .55, ease: "power2.out" }, .3);
+    tl.from(".stage .card", { y: 7, opacity: .82, duration: .45, stagger: .045, ease: "power2.out" }, .45);
+
+    const times = [.85, 1.65, 2.45, 4.65, 6.05, 7.23];
+    const nodes = stages.map(stage => {
+      const { left, width } = stage.querySelector(".aperture").getBoundingClientRect();
+      return left + width / 2;
+    });
+    const start = nodes[0], distance = nodes.at(-1) - start;
+    const baseLeft = pulse.getBoundingClientRect().left + 7;
+    tl.set(pulse, { x: start - baseLeft }, 0);
+    tl.to(pulse, { opacity: 1, duration: .28, ease: "sine.inOut" }, .58);
+    stages.forEach((stage, index) => {
+      const at = times[index];
+      if (index > 0) {
+        const duration = index === 3 ? .65 : .69;
+        tl.to(pulse, { x: nodes[index] - baseLeft, duration, ease: "power1.inOut" }, at - duration);
+        tl.to(progress, { scaleX: (nodes[index] - start) / distance, duration,
+          ease: "power1.inOut" }, at - duration);
+      }
+      tl.to(stage.querySelector(".glass"), { backgroundColor: "#f9b568", scale: 1.26,
+        duration: .24, ease: "power2.out" }, at);
+      tl.to(stage.querySelector(".card-matte"), { opacity: 1, duration: .28 }, at);
+      tl.to(stage.querySelector(".glass"), { backgroundColor: "#80d9d4", scale: 1,
+        duration: .43, ease: "sine.out" }, at + .5);
+      tl.to(stage.querySelector(".card-matte"), { opacity: .16, duration: .43 }, at + .5);
+    });
+
+    tl.from(".branch-grid", { opacity: .8, y: 8, duration: .5, ease: "power2.out" }, 2.45);
+    tl.to(wire, { opacity: 1, duration: .45, ease: "sine.out" }, 2.68);
+    panels.forEach((panel, index) => {
+      const at = 2.72 + index * .49;
+      tl.to(panel.querySelector(".panel-matte"), { opacity: .92, duration: .28 }, at);
+      tl.to(panel.querySelector(".panel-matte"), { opacity: .22, duration: .5 }, at + .68);
+    });
+    tl.to(pulse, { opacity: 0, duration: .4, ease: "sine.inOut" }, 8.74);
+    tl.to(progress, { opacity: 0, duration: .35, ease: "sine.inOut" }, 8.95);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["sla-pipeline"] = tl;
+  </script>
+</body>
+</html>

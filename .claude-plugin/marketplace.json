@@ -1,0 +1,16 @@
+{
+  "name": "ai-slays-sla-marketplace",
+  "owner": {
+    "name": "teachersam7734-web"
+  },
+  "metadata": {
+    "description": "AI Slays SLA for Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "ai-slays-sla",
+      "source": "./plugins/claude-code",
+      "description": "Learner-first language tutoring, exam practice, teaching and research."
+    }
+  ]
+}

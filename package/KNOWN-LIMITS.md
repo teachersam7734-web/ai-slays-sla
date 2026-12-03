@@ -1,0 +1,14 @@
+# Known limits
+
+- The delivery includes installable archives and local validation. Account-specific upload, hosted skill retrieval, model responses in either target host and live voice remain untested. Workspace policy and release rollout determine access.
+- Claude Code has native commands, agents and a static session-start hook. ChatGPT and Claude web use ordinary chat messages and inline workflows for those interactions. The three task-aware checks for feedback, session close and safety rely on model behavior across all surfaces.
+- The working profile is conversation-scoped and can be copied into a new conversation by the learner. Host memory, chat history and retention have separate controls. Review dates are suggestions for a visible queue.
+- Text and automatic transcripts can support analysis of wording and discourse. Sound production and listening require appropriate audio or listener evidence. An independent condition in chat relies on the learner’s account of their process.
+- The formative instruments have original matched-by-design tasks and criterion anchors. They remain unnormed. They cannot establish an official level, score conversion or consequential classification. Real-world use requires appropriate local validation and qualified judgment.
+- The IELTS pathway targets advanced exam demands through Band 9. Its original practice sets are uncalibrated. Use publisher-authorized full mocks for test-length score practice and actual audio for Listening or pronunciation evidence. IELTS and CEFR use different scales. The published C2 relationship applies to overall scores.
+- Lexical guides provide usage workflows, worked examples and practice. For wider thesaurus coverage or a claim about contemporary usage, consult dictionaries and relevant dated corpus evidence.
+- English banks and the six language-contrast guides have the most prepared content. Other target languages rely on verified local materials, potentially a qualified speaker, and the same practice design.
+- Primary records support the corrected deck claims within their stated contexts. The audit flags unverified legacy details. The evidence is a targeted audit and update of the supplied deck rather than a systematic review of all current SLA research.
+- Ratings and language judgments remain provisional. Culture, register and corpus evidence has a setting and time. The skill can be tested for source-boundary handling, with no guarantee that a model will always apply it.
+- The package uses its portable queue and audio fallbacks without an external service. A future spaced-repetition store would need explicit import or export and a scoped connector. A future pronunciation tool would require consent, accessible actual audio, retention review and a human check for consequential interpretation.
+- Rights for public distribution of the supplied source and its adaptations require confirmation from the applicable rights holder. See [LICENCE](LICENCE).

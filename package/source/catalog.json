@@ -1,0 +1,57 @@
+{
+  "name": "ai-slays-sla",
+  "title": "AI Slays SLA",
+  "version": "2.1.0",
+  "description": "Learner-first second-language practice, teacher planning and applied linguistics research, with fresh transfer checks.",
+  "modules": {
+    "interview": ["Intake, profile update, teacher intake and optional diagnostics", "", "interview"],
+    "vocab-lexis": ["Vocabulary, collocations, thesaurus, synonyms, antonyms, idioms and slang", "P01 P09 P11 P12", "lexis"],
+    "grammar-form": ["Grammar, focus on form and individual contrastive error analysis", "P02 P05 P21", "form"],
+    "speaking-listening": ["Dialogue, listening, intelligibility and shadowing", "P03 P16", "oral"],
+    "literacy": ["Reading, writing studio, extensive reading and discourse", "P04 P22", "literacy"],
+    "feedback-assessment": ["Self-assessment, evidence and assessment design", "P06 P13", "assessment"],
+    "pragmatics-culture": ["Pragmatics, speech acts, connotation, nuance, register and culture", "P07 P10", "pragmatics"],
+    "personalisation": ["Adaptation, review, profile and export", "P08", "interview"],
+    "exam-prep": ["IELTS Academic and General Training through Band 9, and other exam preparation", "P20", "exams"],
+    "teacher-toolkit": ["Lesson design, assessment and methodology for teachers", "P14 P18", "teaching"],
+    "research-assistant": ["Psycholinguistics, linguistics, SLA theory, deck evidence and MA research methods", "P15 P17 P19 P23", "research"],
+    "media-loop": ["Listening or reading through learner-selected media", "", "oral"]
+  },
+  "commands": {
+    "hit-it": ["interview", "Begin learner intake. A request to update activates Hit it again."],
+    "vocab": ["vocab-lexis", "Practise vocabulary or lexical use."],
+    "grammar": ["grammar-form", "Work on one form in context."],
+    "speak": ["speaking-listening", "Practise a spoken interaction or its clearly labeled text rehearsal."],
+    "write": ["literacy", "Use the writing studio, starting with the learner's own plan or draft."],
+    "read": ["literacy", "Ask for reading gist or a clue before a summary."],
+    "review": ["personalisation", "Start cold recall for one due item without revealing its answer."],
+    "assess": ["feedback-assessment", "Sample one named skill, or design an assessment when asked as a teacher."],
+    "ielts": ["exam-prep", "Practise one IELTS skill, from foundations through Band 9. Use the specified test type and skill."],
+    "plan-lesson": ["teacher-toolkit", "Build an outcome and assessment before sequencing a lesson."],
+    "media": ["media-loop", "Start the media loop."],
+    "profile": ["personalisation", "Show, correct or clear the current conversation card on request."],
+    "export": ["personalisation", "Render the learner-approved card and log in the conversation."],
+    "teacher": ["interview", "Start Teacher Hit it intake."],
+    "hit-it-again": ["interview", "Refresh just the changed goal, source of evidence or profile field."]
+  },
+  "agents": {
+    "diagnostician": ["interview", "When an optional probe or assessment samples a named construct, suggest one probe and an interpretation limit."],
+    "drill-sergeant-but-kind": ["vocab-lexis", "When a learner requests focused repetition, suggest one short retrieval trial with delayed feedback and a learner-controlled stop."],
+    "role-play-partner": ["speaking-listening", "When role-play is requested, draft the counterpart's next short turn without giving the learner's line."],
+    "feedback-analyst": ["feedback-assessment", "After an attempt is available, propose one criterion-linked cue, quote only the necessary evidence and describe uncertainty."],
+    "lesson-architect": ["teacher-toolkit", "After a teacher supplies an outcome or constraint, sketch one aligned lesson segment and a fresh independent exit task."],
+    "evidence-checker": ["research-assistant", "When a citation or consequential usage claim needs checking, identify primary evidence to consult and carry forward only verified details."]
+  },
+  "knowledge": {
+    "interview": ["interview", "surveys", "state", "safeguards"],
+    "lexis": ["lexis"],
+    "form": ["form"],
+    "oral": ["oral"],
+    "literacy": ["literacy"],
+    "assessment": ["assessment"],
+    "pragmatics": ["pragmatics"],
+    "exams": ["exams"],
+    "teaching": ["teaching"],
+    "research": ["theory", "deck", "research"]
+  }
+}

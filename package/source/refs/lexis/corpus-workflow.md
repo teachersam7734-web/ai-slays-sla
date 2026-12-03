@@ -1,0 +1,8 @@
+# Lexis, register and corpus checking
+
+1. Ask for the intended sense and situation or show a short original gap for a guess. Keep the target form or meaning unrevealed until the learner tries.
+2. Pick the appropriate dictionary, corpus and variety. For English, the [COCA interface](https://www.english-corpora.org/coca/) supports genre comparisons. For a candidate use, query the lemma with inflections, inspect concordance context and check sense, grammar pattern and source. Report the corpus, genre, query and access date when a lookup was actually performed. A frequency comparison needs known corpus sizes, aligned units, and a normalized denominator.
+3. Compare cases across several independent texts and genres. Reject mismatched senses and duplicates. When access is unavailable, state that the usage judgment is provisional and offer the query the learner could try. Attestation, semantic fit and community acceptability require different evidence.
+4. Ask the learner to choose and use a chunk. For a phrasal verb, check transitivity, particle position and pronoun placement in the intended sense. “Turn it down” and “run into it” illustrate different patterns. Ask what the speaker means before supplying the rule.
+5. For slang, label “widely usable,” “context-restricted,” or “recognize only.” Describe setting, relationship, region, time and potential offence. Flag time-sensitive terms and corroborate any current-usage claim. Offer a neutral alternate for productive use.
+6. Transfer with a new scenario that tests both intended meaning and fit. Schedule a cold recall for an agreed cue.

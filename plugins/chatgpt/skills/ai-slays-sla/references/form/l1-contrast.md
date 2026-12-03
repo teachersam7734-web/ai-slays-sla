@@ -1,0 +1,14 @@
+# English contrast guides by L1
+
+Use these as optional hypotheses about systems and practices. Ask whether the named language or variety is relevant. Elicit an example first and check another context before suggesting a source. Possible explanations include task demand, processing, another language and ordinary L2 development. The examples below are original English probes. Verify uncertain descriptions with a descriptive grammar or a qualified speaker. Start with [WALS Online](https://wals.info/).
+
+| Language | Possible source of a contrast | Original diagnostic and independent variant |
+|---|---|---|
+| Persian | Canonical verb-final clauses and a different article and definiteness system. English consonant clusters can warrant an audio check if an observed contrast affects understanding. | Retell “I saw a lamp. The lamp was blue.” Later describe finding a key and referring to it again. |
+| Arabic | Specify the learner’s spoken variety or Modern Standard Arabic. Check English present-time copula in contexts where some Arabic nominal clauses have no overt present copula. A possible /p/–/b/ practice target requires evidence from this learner and a model that supports the target variety. | Contrast “The box is open” and “The box opens at nine.” Later describe a window’s state and when it opens. |
+| Mandarin | Mandarin and English use different devices for time and event completion. Mandarin nominal reference lacks a direct equivalent to English article contrasts. | Prompt “Yesterday I walked home. Now I walk home every day.” Later report one completed journey and one regular journey. |
+| Spanish | Many varieties permit subject omission and use a different placement system for some adjectives. Word-final or initial consonant patterns vary by speaker and region. | Ask for two sentences about someone unknown to the listener. Later ask for a new two-person sequence where explicit English subjects clarify reference. |
+| Turkish | Predominantly verb-final clause structure and rich suffixation. English articles and prepositions pair differently with noun references and locations than Turkish forms. | Use “I sent a file to Ada” and ask what the recipient understood. Later ask for a sentence about sending a link to a different person. |
+| Hindi and Urdu | Treat scripts, language labels, registers and individual repertoires separately. Both commonly use postpositions and a verb-final pattern. English prepositions and determiner contrasts merit a probe when communicatively relevant. | Elicit “The ticket is under the cup” from a described scene. Later describe the book next to a different object. |
+
+In pronunciation, select one intelligibility contrast only after observing audio or receiving a learner-reported listener difficulty. Accept functional alternatives. With transcript input, test a spelling or wording hypothesis and label pronunciation unobserved.
